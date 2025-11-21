@@ -1,0 +1,31 @@
+base_dir: /hdd/dias/kaggle
+paths:
+  authentic_dir: train_images/authentic
+  forged_dir: train_images/forged
+  mask_dir: train_masks
+  test_dir: test_images
+model:
+  backbone: facebook/dinov2-base
+  img_size: 518
+training:
+  batch_size: 64
+  num_workers: 16
+  stages:
+    - name: warmup
+      epochs: 5
+      lr: 1e-3
+      unfreeze: false
+    - name: finetune
+      epochs: 45
+      lr: 2e-5
+      unfreeze: true
+  model_save_path: best_dino_a100.pth
+submission:
+  min_area: 400
+  min_mean_inside: 0.35
+folds:
+  val_ratio: 0.1
+  seed: 42
+  regenerate: false
+logging:
+  project: dino-a100-power

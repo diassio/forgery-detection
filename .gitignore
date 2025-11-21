@@ -1,0 +1,61 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+.dist/
+build/
+
+# Virtual environments
+.env/
+.venv/
+venv/
+ENV/
+
+# Jupyter/IPython
+.ipynb_checkpoints/
+
+# Model weights & artifacts
+*.pth
+*.pt
+*.onnx
+artifacts/
+outputs/
+checkpoints/
+
+# Logs & runtime data
+logs/
+wandb/
+*.log
+*.tmp
+
+# Dataset & large local data (adjust as needed)
+data/
+raw_data/
+folds/
+
+# Coverage, test, and type checking
+.coverage
+htmlcov/
+.mypy_cache/
+.pytest_cache/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+
+# OS / misc
+.DS_Store
+Thumbs.db
+
+# Security
+*.pem
+*.key
+
+# Generated submissions
+submission.csv
+
+# Docker build context noise
+*.tar
