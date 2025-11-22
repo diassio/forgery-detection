@@ -5,7 +5,7 @@ paths:
   mask_dir: train_masks
   test_dir: test_images
 model:
-  backbone: facebook/dinov2-base
+  backbone: kaggle:metaresearch/dinov2/pyTorch/base
   img_size: 518
 training:
   batch_size: 64

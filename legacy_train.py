@@ -21,7 +21,7 @@ AUTH_DIR  = os.path.join(BASE_DIR, "train_images/authentic")
 FORG_DIR  = os.path.join(BASE_DIR, "train_images/forged")
 MASK_DIR  = os.path.join(BASE_DIR, "train_masks")
 TEST_DIR  = os.path.join(BASE_DIR, "test_images")
-DINO_PATH = "facebook/dinov2-base"
+DINO_PATH = "kaggle:metaresearch/dinov2/pyTorch/base"  # uses kagglehub to download weights
 IMG_SIZE = 518
 BATCH_SIZE = 64
 NUM_WORKERS = 16
@@ -55,7 +55,16 @@ class LightweightCNNDecoder(nn.Module):
 class DinoHybrid(nn.Module):
     def __init__(self, dino_path):
         super().__init__()
-        self.encoder = AutoModel.from_pretrained(dino_path)
+        if dino_path.startswith("kaggle:"):
+            try:
+                import kagglehub
+            except ImportError:
+                raise ImportError("kagglehub not installed. Install with `pip install kagglehub`.")
+            kaggle_spec = dino_path.split("kaggle:", 1)[1]
+            download_dir = kagglehub.model_download(kaggle_spec)
+            self.encoder = AutoModel.from_pretrained(download_dir)
+        else:
+            self.encoder = AutoModel.from_pretrained(dino_path)
         self.decoder = LightweightCNNDecoder()
     def set_grad_state(self, unfreeze):
         for p in self.encoder.parameters():

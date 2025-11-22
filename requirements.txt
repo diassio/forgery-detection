@@ -1,0 +1,16 @@
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+torchaudio==2.6.0+cu124
+transformers==4.57.1
+wandb==0.23.0
+opencv-python-headless==4.12.0.88
+pandas==2.3.3
+scikit-learn==1.7.2
+numpy==2.1.2
+Pillow==10.2.0
+kagglehub==0.3.13
+
+# Notes:
+# - Torch CUDA wheels require installing with the PyTorch index URL:
+#   pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cu124
+# - Ensure CUDA 12.4 runtime compatible drivers on host.

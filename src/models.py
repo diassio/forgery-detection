@@ -1,8 +1,13 @@
 import math
+import os
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from transformers import AutoModel
+try:
+    import kagglehub  # lightweight; only used when kaggle backbone requested
+except ImportError:
+    kagglehub = None
 
 class LightweightCNNDecoder(nn.Module):
     def __init__(self, in_ch=768):
@@ -27,8 +32,22 @@ class LightweightCNNDecoder(nn.Module):
 
 class DinoHybrid(nn.Module):
     def __init__(self, dino_path: str):
+        """Hybrid segmentation model using DINOv2 encoder.
+
+        dino_path can be either:
+        - HuggingFace repo id (e.g. 'facebook/dinov2-base')
+        - Local directory containing a transformer model
+        - A Kaggle model spec in the form 'kaggle:metaresearch/dinov2/pyTorch/base'
+        """
         super().__init__()
-        self.encoder = AutoModel.from_pretrained(dino_path)
+        if dino_path.startswith("kaggle:"):
+            if kagglehub is None:
+                raise ImportError("kagglehub not installed. Install with `pip install kagglehub`." )
+            kaggle_spec = dino_path.split("kaggle:", 1)[1]
+            download_dir = kagglehub.model_download(kaggle_spec)
+            self.encoder = AutoModel.from_pretrained(download_dir)
+        else:
+            self.encoder = AutoModel.from_pretrained(dino_path)
         self.decoder = LightweightCNNDecoder()
 
     def set_grad_state(self, unfreeze: bool):
